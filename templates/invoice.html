@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Helvetica", "Arial", sans-serif;
+      font-size: 12px;
+      color: #1a1a1a;
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+    }
+
+    .invoice {
+      display: flex;
+      flex-direction: column;
+      min-height: 297mm;
+      padding: 30mm 20mm 20mm 20mm;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #1a1a1a;
+      padding-bottom: 10mm;
+      margin-bottom: 10mm;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .company-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .company-meta {
+      font-size: 10px;
+      color: #666;
+    }
+
+    .header-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .invoice-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #1a1a1a;
+    }
+
+    .invoice-meta {
+      font-size: 11px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    .invoice-number {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    /* ── Addresses ── */
+    .addresses {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10mm;
+      gap: 10mm;
+    }
+
+    .address-block {
+      flex: 1;
+    }
+
+    .address-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #888;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 2px;
+    }
+
+    .address-name {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .address-detail {
+      font-size: 11px;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    /* ── Table ── */
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10mm;
+    }
+
+    .items-table thead th {
+      background: #1a1a1a;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 5px 8px;
+      text-align: left;
+    }
+
+    .items-table thead th:last-child,
+    .items-table tbody td:last-child {
+      text-align: right;
+    }
+
+    .items-table tbody tr {
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .items-table tbody td {
+      padding: 6px 8px;
+      font-size: 11px;
+      vertical-align: top;
+    }
+
+    .items-table .row-label {
+      color: #888;
+      font-size: 10px;
+    }
+
+    /* ── Totals ── */
+    .totals {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12mm;
+    }
+
+    .totals-table {
+      width: 200px;
+      border-collapse: collapse;
+    }
+
+    .totals-table tr td {
+      padding: 4px 0;
+      font-size: 12px;
+    }
+
+    .totals-table tr td:last-child {
+      text-align: right;
+    }
+
+    .totals-table .total-row {
+      border-top: 2px solid #1a1a1a;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .totals-table .total-row td {
+      padding-top: 6px;
+    }
+
+    /* ── Legal ── */
+    .legal {
+      margin-top: auto;
+      border-top: 1px solid #ddd;
+      padding-top: 6mm;
+    }
+
+    .legal-mention {
+      font-size: 9px;
+      color: #777;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .legal-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #aaa;
+      margin-bottom: 2px;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 10mm;
+      border-top: 1px solid #eee;
+      padding-top: 4mm;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      color: #bbb;
+    }
+
+    .footer-note {
+      font-size: 9px;
+      color: #bbb;
+      text-align: center;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="invoice">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <div class="company-name">ACME Services</div>
+        <div class="company-meta">1 Rue de la Facture, 75001 Paris, France</div>
+        <div class="company-meta">TVA: FR12345678901</div>
+      </div>
+      <div class="header-right">
+        <div class="invoice-title">Invoice</div>
+        <div class="invoice-number">#{{ invoice_number }}</div>
+        <div class="invoice-meta">
+          Date: {{ date }}<br />
+          Category: {{ category }}<br />
+          Year: {{ year }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Addresses -->
+    <div class="addresses">
+      <div class="address-block">
+        <div class="address-label">Bill To</div>
+        <div class="address-name">{{ client_name }}</div>
+        <div class="address-detail">{{ company_name }}</div>
+        <div class="address-detail">{{ address }}</div>
+        <div class="address-detail">VAT: {{ vat_number }}</div>
+      </div>
+      <div class="address-block">
+        <div class="address-label">From</div>
+        <div class="address-name">ACME Services</div>
+        <div class="address-detail">1 Rue de la Facture</div>
+        <div class="address-detail">75001 Paris, France</div>
+        <div class="address-detail">TVA: FR12345678901</div>
+      </div>
+    </div>
+
+    <!-- Line Items Table -->
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Qty</th>
+          <th>Unit Price</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="row-label">Invoice #{{ invoice_number }}</span><br />{{ company_name }}</td>
+          <td>1</td>
+          <td>{{ amount }}</td>
+          <td>{{ amount }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Totals -->
+    <div class="totals">
+      <table class="totals-table">
+        <tr>
+          <td>Subtotal</td>
+          <td>{{ amount }}</td>
+        </tr>
+        <tr>
+          <td>Tax ({{ currency }})</td>
+          <td>--</td>
+        </tr>
+        <tr class="total-row">
+          <td>Total Due</td>
+          <td>{{ amount }}</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Legal Mention -->
+    <div class="legal">
+      <div class="legal-label">Legal VAT Mention</div>
+      <div class="legal-mention">{{ legal_mention }}</div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <span>ACME Services &mdash; 1 Rue de la Facture, 75001 Paris</span>
+      <span>contact@acme-services.example</span>
+    </div>
+
+  </div>
+</body>
+</html>

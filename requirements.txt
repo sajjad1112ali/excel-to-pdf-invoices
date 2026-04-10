@@ -1,0 +1,3 @@
+weasyprint>=52.0
+jinja2>=3.0.0
+pandas>=1.3.0

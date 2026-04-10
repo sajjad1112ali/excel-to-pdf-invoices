@@ -1,0 +1,5 @@
+invoice_number,date,year,category,client_name,company_name,address,vat_number,amount,currency,legal_mention
+10101,2022-01-15,2022,FR,John Doe,Doe Consulting,"123 Rue de Paris, Paris, France",FR123456789,1500.5,EUR,"TVA non applicable, article 293B du CGI"
+10102,2022-02-20,2022,HorsFR,Jane Smith,Smith LLC,"456 Market St, San Francisco, USA",US987654321,2200.0,USD,Reverse charge VAT applies
+10103,2021-11-10,2021,FR,Pierre Martin,Martin SARL,"78 Avenue Lyon, Lyon, France",FR112233445,980.75,EUR,TVA incluse (20%)
+10104,2021-12-05,2021,HorsFR,Ali Khan,Khan Traders,"Karachi, Pakistan",PK556677889,1250.0,USD,Export of services - VAT exempt
